@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tactical Combat Prototype</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-title">
+            <h1>Tactical Combat Prototype</h1>
+            <div id="session-meta" class="meta-line">No active session</div>
+        </div>
+        <div class="topbar-controls">
+            <label for="seed-input" class="seed-label">
+                Seed:
+                <input id="seed-input" type="number" placeholder="random">
+            </label>
+            <button id="start-btn" type="button">New Combat</button>
+            <button id="refresh-btn" type="button" disabled>Refresh</button>
+        </div>
+    </header>
+
+    <div id="error-banner" class="banner banner-error hidden" role="alert"></div>
+    <div id="outcome-banner" class="banner hidden"></div>
+
+    <main class="layout">
+        <section class="combat-main">
+            <section id="boss-panel" class="panel boss-panel">
+                <h2>Boss</h2>
+                <div class="muted">Start a combat session to inspect the Boss.</div>
+            </section>
+
+            <section class="party-section">
+                <div class="section-header">
+                    <h2>Party</h2>
+                    <div id="bonus-queue" class="muted"></div>
+                </div>
+                <div id="party-container" class="party-list"></div>
+            </section>
+        </section>
+
+        <aside class="sidebar">
+            <section class="panel log-panel">
+                <div class="section-header">
+                    <h2>Combat Log</h2>
+                    <span id="log-count" class="muted">0 entries</span>
+                </div>
+                <ol id="combat-log" class="combat-log"></ol>
+            </section>
+
+            <section id="pending-choice-panel" class="panel pending-panel hidden"></section>
+        </aside>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
